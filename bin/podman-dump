@@ -264,7 +264,7 @@ class JobDirectory:
                         continue
 
                     entries = config.get('jobs', [])
-                    self.jobmap[Path(child.stem).name] = (JobConfig(entry) for entry in entries)
+                    self.jobmap[Path(child.stem).name] = list(JobConfig(entry) for entry in entries)
 
         if name not in self.jobmap:
             self.log.warning("No config found for %s in %s", name, self.jobdir)
